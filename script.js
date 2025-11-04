@@ -1,73 +1,54 @@
-// ===== NAVBAR TOGGLE =====
-const menu = document.querySelector('#menu');
-const navLinks = document.querySelector('.links');
+// ===============================
+// 🌙 THEME TOGGLE (Light / Dark)
+// ===============================
+const themeToggle = document.createElement('i');
+themeToggle.className = 'bx bx-moon';
+themeToggle.id = 'theme-toggle';
+document.querySelector('nav').appendChild(themeToggle);
 
-menu.addEventListener('click', () => {
-  navLinks.classList.toggle('active');
-  menu.classList.toggle('bx-x'); // change icon to X
+themeToggle.addEventListener('click', () => {
+  document.body.classList.toggle('light-theme');
+  themeToggle.classList.toggle('bx-sun');
 });
 
+// ===============================
+// 📱 MOBILE MENU TOGGLE
+// ===============================
+const menu = document.querySelector('#menu');
+const links = document.querySelector('.links');
 
-// ===== TYPEWRITER EFFECT =====
-const texts = ["Web Developer", "Open Source Contributor", "System Programmer"];
-let count = 0;
-let index = 0;
-let currentText = "";
-let letter = "";
+menu.addEventListener('click', () => {
+  links.classList.toggle('active');
+});
 
-(function type() {
-  if (count === texts.length) count = 0;
-  currentText = texts[count];
-  letter = currentText.slice(0, ++index);
-
-  const typingSpan = document.querySelector(".typing");
-  if (typingSpan) typingSpan.textContent = letter;
-
-  if (letter.length === currentText.length) {
-    count++;
-    index = 0;
-    setTimeout(type, 1000);
-  } else {
-    setTimeout(type, 150);
-  }
-})();
-
-
-// ===== SCROLL REVEAL ANIMATION =====
-const sections = document.querySelectorAll('section');
-
+// ===============================
+// ✨ SCROLL REVEAL ANIMATION
+// ===============================
 const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
+  entries.forEach((entry) => {
     if (entry.isIntersecting) {
       entry.target.classList.add('show');
+    } else {
+      entry.target.classList.remove('show');
     }
   });
 });
 
-sections.forEach(section => {
-  section.classList.add('hidden');
-  observer.observe(section);
-});
+const hiddenElements = document.querySelectorAll('.hidden');
+hiddenElements.forEach((el) => observer.observe(el));
 
-
-// ===== CONTACT FORM ALERT =====
-const form = document.querySelector('form');
-if (form) {
-  form.addEventListener('submit', (e) => {
+// ===============================
+// 🔗 SMOOTH SCROLL FOR NAV LINKS
+// ===============================
+document.querySelectorAll('nav ul a').forEach((anchor) => {
+  anchor.addEventListener('click', (e) => {
     e.preventDefault();
-    alert('✅ Thank you for contacting me! I will get back to you soon.');
-    form.reset();
+    const target = document.querySelector(anchor.getAttribute('href'));
+    if (target) {
+      window.scrollTo({
+        top: target.offsetTop - 50,
+        behavior: 'smooth',
+      });
+    }
   });
-}
-
-
-// ===== LIGHT / DARK MODE TOGGLE =====
-const toggle = document.createElement('i');
-toggle.className = 'bx bx-moon';
-toggle.id = 'theme-toggle';
-document.querySelector('nav').appendChild(toggle);
-
-toggle.addEventListener('click', () => {
-  document.body.classList.toggle('light-theme');
-  toggle.classList.toggle('bx-sun');
 });

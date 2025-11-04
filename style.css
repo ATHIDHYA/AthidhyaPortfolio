@@ -1,4 +1,6 @@
-/* Reset and global styles */
+/* =============================
+   🌙 GLOBAL RESET & VARIABLES
+============================= */
 * {
   margin: 0;
   padding: 0;
@@ -7,30 +9,43 @@
   list-style: none;
   scroll-behavior: smooth;
   font-style: italic;
-  font-family:'Times New Roman', Times, serif;
+  font-family: 'Times New Roman', Times, serif;
 }
 
 :root {
   --background: rgb(24, 24, 24);
   --second-background: rgb(21, 21, 21);
+  --text-color: white;
+  --accent-color: linear-gradient(to right, #6cff52, #3ec5ff);
 }
 
-/* Body */
+.light-theme {
+  --background: rgb(230, 230, 230);
+  --second-background: rgb(250, 250, 250);
+  --text-color: rgb(20, 20, 20);
+}
+
+/* =============================
+   🌙 BODY
+============================= */
 body {
   min-height: 100vh;
   background-color: var(--background);
+  color: var(--text-color);
 }
 
-/* Navbar */
+/* =============================
+   🌙 NAVBAR
+============================= */
 nav {
   position: fixed;
   top: 0;
-  padding: 2em 15%;
   width: 100%;
+  padding: 2em 15%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: rgba(15, 15, 15, 0.8);
+  background-color: var(--second-background);
   backdrop-filter: blur(10px);
   z-index: 100;
 }
@@ -42,7 +57,7 @@ ul {
 }
 
 nav ul a {
-  color: white;
+  color: var(--text-color);
   opacity: 0.7;
   transition: 0.2s ease-in-out;
 }
@@ -53,8 +68,8 @@ nav ul a:hover {
 
 .logo {
   font-size: 2em;
-  color: white;
   font-weight: 800;
+  color: var(--text-color);
   opacity: 0.8;
   transition: 0.2s ease-in-out;
 }
@@ -63,49 +78,64 @@ nav ul a:hover {
   opacity: 1;
 }
 
+#menu {
+  color: var(--text-color);
+  font-size: 3em;
+  display: none;
+}
+
+/* =============================
+   🌙 BUTTONS
+============================= */
 .btn {
   padding: 0.5em 1em;
-  color: white;
-  font-weight: 500;
-  letter-spacing: 1px;
+  color: var(--text-color);
+  background: transparent;
+  border: 2px solid var(--text-color);
   border-radius: 0.5em;
   font-size: 1.1em;
-  border: 2px solid white;
   cursor: pointer;
   transition: 0.3s ease-in-out;
 }
 
 .btn:hover {
-  background-color: white;
+  background-color: var(--text-color);
   color: var(--background);
 }
 
-span {
-  background: linear-gradient(to right, #6cff52, #3ec5ff);
-  background-clip: text;
-  color: transparent;
+.btn-box {
+  display: flex;
+  gap: 1em;
 }
 
-#menu {
-  color: white;
-  font-size: 3em;
-  display: none;
+.btn-box .btn:nth-of-type(2) {
+  background-color: var(--text-color);
+  color: var(--background);
 }
 
-/* Section Base */
+.btn-box .btn:nth-of-type(2):hover {
+  background-color: var(--background);
+  color: var(--text-color);
+}
+
+/* =============================
+   🌙 SECTIONS BASE
+============================= */
 section {
   min-height: 180vh;
   padding: 5% 15%;
 }
 
-/* Home Section */
+/* =============================
+   🌙 HOME SECTION
+============================= */
 #home {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 2em;
-  color: white;
+  color: var(--text-color);
 }
 
 #home img {
@@ -134,35 +164,18 @@ section {
 
 .info-box p {
   opacity: 0.7;
+  color: var(--text-color);
 }
 
-.btn-box {
-  display: flex;
-  gap: 1em;
+span {
+  background: var(--accent-color);
+  background-clip: text;
+  color: transparent;
 }
 
-.btn-box .btn:nth-of-type(2) {
-  background-color: #fff;
-  color: var(--background);
-}
-
-.btn-box .btn:nth-of-type(2):hover {
-  background-color: var(--background);
-  color: white;
-}
-
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 20px;
-  color: white;
-}
-
-::-webkit-scrollbar-thumb {
-  width: 1px;
-  background: linear-gradient(to bottom, #6cff52, #3ec5ff);
-}
-
-/* About Section */
+/* =============================
+   🌙 ABOUT SECTION
+============================= */
 #about {
   background-color: var(--second-background);
   display: flex;
@@ -188,12 +201,18 @@ section {
   font-size: 3em;
 }
 
+.about-box h2 {
+  font-size: 2.5em;
+}
+
 .about-box p {
-  color: white;
+  color: var(--text-color);
   opacity: 0.8;
 }
 
-/* Skills */
+/* =============================
+   🌙 SKILLS
+============================= */
 .skills {
   display: flex;
   flex-direction: column;
@@ -203,7 +222,7 @@ section {
 .skills ul {
   font-size: 1.3em;
   font-weight: 500;
-  color: white;
+  color: var(--text-color);
   opacity: 0.8;
 }
 
@@ -222,11 +241,9 @@ section {
   font-size: 1.2em;
 }
 
-.about-box h2 {
-  font-size: 2.5em;
-}
-
-/* Services */
+/* =============================
+   🌙 SERVICES
+============================= */
 #services {
   background-color: var(--background);
 }
@@ -235,6 +252,7 @@ section {
   text-align: center;
   font-size: 5em;
   margin: 0.5em 0;
+  color: var(--text-color);
 }
 
 .services-container {
@@ -252,7 +270,7 @@ section {
   justify-content: center;
   overflow: hidden;
   padding: 3em;
-  color: white;
+  color: var(--text-color);
   cursor: pointer;
   transition: 0.3s ease-in-out;
   flex: 1;
@@ -271,12 +289,9 @@ section {
   font-size: 2em;
 }
 
-.box img {
-  min-width: 25px;
-  border-radius: 0.5em;
-}
-
-/* Contact */
+/* =============================
+   🌙 CONTACT
+============================= */
 #contact {
   background-color: var(--second-background);
 }
@@ -296,10 +311,6 @@ form .input-box {
   gap: 1em;
 }
 
-.info-box span {
-  font-size: 1.5em;
-}
-
 form input {
   font-size: 1.5em;
   padding: 1em 5em;
@@ -312,22 +323,25 @@ form input:focus {
   background: rgb(229, 229, 229);
 }
 
-/* Footer */
+/* =============================
+   🌙 FOOTER
+============================= */
 footer {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10em;
-  bottom: 0;
   background-color: var(--background);
   width: 100%;
   padding: 5em 15%;
 }
 
-.col-left {
+.col-left,
+.col-right {
   display: flex;
   flex-direction: column;
   gap: 1em;
+  color: var(--text-color);
 }
 
 .col-box {
@@ -340,129 +354,30 @@ footer {
   font-size: 2em;
 }
 
-.col-box span {
-  font-size: 1.2em;
-}
-
-.col-right {
-  display: flex;
-  flex-direction: column;
-  gap: 1em;
-  color: white;
-  max-width: 500px;
-}
-
-.col-right span {
-  font-size: 1.3em;
-}
-
-.col-box .social-icons {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1em;
-}
-
-.col-right .social-icons i {
+.social-icons i {
   font-size: 2em;
   transition: 0.2s ease-in-out;
   cursor: pointer;
 }
 
 .social-icons i:hover {
-  color: white;
+  color: var(--text-color);
 }
 
-@media(max-width:968px){
-  section{
-    padding:8em 15%;
-  }
-  nav .btn{
-    display: none;
-  }
-  #menu{
-    display:block;
-  }
-  .links {
-    display: none;
-    flex-direction: column;
-    position: absolute;
-    top: 100%;
-    right: 0;
-    width: 100%;
-    background-color: rgba(15, 15, 15, 0.95);
-    text-align: center;
-    padding: 1em 0;
-  }
-
-  .links.active {
-    display: flex;
-  }
-
-  nav ul a {
-    display: block;
-    padding: 1em;
-  }
-  
-  #home h1{
-    font-size:3em;
-  }
-   #home h3{
-    font-size:1.5em;
-   }
-
-   #home img{
-    width:30vw;
-   }
-  #about{
-    flex-direction:column;
-    text-align:center;
-  }
-  #about img{
-    width:50vw;
-  }
-  .about-box h1{
-    font-size:2em;
-  }
-  #about ul{
-    font-size: 1em;
-  }
-
+/* =============================
+   🌙 SCROLLBAR
+============================= */
+::-webkit-scrollbar {
+  width: 20px;
 }
 
-@media(max-width:768px){
-  #home h1{
-    font-size: 2.5em;
-  }
-  #home h3{
-    font-size:1.2em;
-   }
-   #home img{
-    width:40vw;
-   }
-
-   #about .skills{
-    gap: 3em;
-   }
-   #services .header{
-    font-size: 3em;
-   }
-   #contact .header{
-    font-size: 3em;
-   }
-   #contact .input-box span{
-    font-size:1.2em;   }
-
-    .input-box  input{
-      padding: 0.5em 1em;
-    }
-
-    footer{
-      flex-direction: column;
-      gap: 5em;
-      align-items: baseline;
-    }
+::-webkit-scrollbar-thumb {
+  background: var(--text-color);
 }
+
+/* =============================
+   🌙 ANIMATIONS
+============================= */
 .hidden {
   opacity: 0;
   transform: translateY(100px);
@@ -473,16 +388,99 @@ footer {
   opacity: 1;
   transform: translateY(0);
 }
-.light-theme {
-  --background: rgb(230, 230, 230);
-  --second-background: rgb(250, 250, 250);
-  color: black;
+
+/* =============================
+   🌙 RESPONSIVE DESIGN
+============================= */
+@media (max-width: 968px) {
+  section {
+    padding: 8em 15%;
+  }
+  nav .btn {
+    display: none;
+  }
+  #menu {
+    display: block;
+  }
+  .links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 100%;
+    background-color: var(--second-background);
+    text-align: center;
+    padding: 1em 0;
+  }
+  .links.active {
+    display: flex;
+  }
+  nav ul a {
+    display: block;
+    padding: 1em;
+  }
+  #home h1 {
+    font-size: 3em;
+  }
+  #home h3 {
+    font-size: 1.5em;
+  }
+  #home img {
+    width: 30vw;
+  }
+  #about {
+    flex-direction: column;
+    text-align: center;
+  }
+  #about img {
+    width: 50vw;
+  }
+  .about-box h1 {
+    font-size: 2em;
+  }
+  #about ul {
+    font-size: 1em;
+  }
 }
 
-.light-theme nav {
-  background-color: rgba(255, 255, 255, 0.8);
+@media (max-width: 768px) {
+  #home h1 {
+    font-size: 2.5em;
+  }
+  #home h3 {
+    font-size: 1.2em;
+  }
+  #home img {
+    width: 40vw;
+  }
+  #services .header,
+  #contact .header {
+    font-size: 3em;
+  }
+  footer {
+    flex-direction: column;
+    gap: 5em;
+    align-items: baseline;
+  }
 }
 
-.light-theme a {
-  color: black;
+@media (max-width: 600px) {
+  section {
+    min-height: auto;
+    padding: 5em 10%;
+  }
+  #home h1 {
+    font-size: 2em;
+  }
+  #home h3 {
+    font-size: 1.2em;
+  }
+  .info-box p {
+    font-size: 0.9em;
+  }
+  .btn {
+    font-size: 1em;
+    padding: 0.4em 0.8em;
+  }
 }
